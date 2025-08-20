@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Igbineweka Daniel Omozuhiomwen – Front‑End Developer</title>
+  <meta name="description" content="Portfolio of Igbineweka Daniel Omozuhiomwen, Front-End Developer. Modern, responsive, animated single-page site." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: rgba(255,255,255,0.06);
+      --surface-2: rgba(255,255,255,0.08);
+      --text: #e6e9ef;
+      --muted: #9aa4b2;
+      --brand: #6ee7ff;
+      --brand-2: #7c4dff;
+      --accent: #22d3ee;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+      --radius: 16px;
+      --ring: 0 0 0 8px rgba(110,231,255,0.08);
+    }
+    [data-theme="light"]{
+      --bg: #f7fafc;
+      --surface: rgba(0,0,0,0.05);
+      --surface-2: rgba(0,0,0,0.08);
+      --text: #0b1020;
+      --muted: #465063;
+      --brand: #3b82f6;
+      --brand-2: #8b5cf6;
+      --accent: #06b6d4;
+      --shadow: 0 10px 30px rgba(2,6,23,0.08);
+      --ring: 0 0 0 8px rgba(59,130,246,0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 10% 0%, rgba(124,77,255,0.25), transparent 50%),
+                  radial-gradient(1000px 600px at 100% 10%, rgba(34,211,238,0.18), transparent 60%),
+                  var(--bg);
+      line-height: 1.65;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    .container { width: min(1120px, 92%); margin-inline: auto; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(140%) blur(10px);
+      background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.15));
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text);
+    }
+    .logo {
+      width: 40px; height: 40px; border-radius: 12px; background:
+        conic-gradient(from 180deg at 50% 50%, var(--brand), var(--brand-2), var(--accent), var(--brand));
+      box-shadow: var(--shadow);
+    }
+    .brand span { font-weight: 800; letter-spacing: 0.2px; font-size: 1.05rem; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 500; margin-left: 22px; position: relative; }
+    nav a:hover { color: var(--text); }
+    nav a::after{ content:""; position:absolute; left:0; right:0; bottom:-8px; height:2px; background: linear-gradient(90deg,var(--brand),var(--brand-2)); transform:scaleX(0); transform-origin:left; transition:transform .25s ease; }
+    nav a:hover::after{ transform:scaleX(1); }
+
+    .theme-toggle{
+      border: 1px solid rgba(255,255,255,0.12);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 12px; border-radius: 12px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+
+    /* Hero */
+    .hero { padding: 72px 0 36px; position: relative; }
+    .hero-grid{ display:grid; grid-template-columns: 1.1fr .9fr; gap: 36px; align-items: center; }
+    .badge { display:inline-flex; align-items:center; gap:10px; background: var(--surface-2); padding:8px 12px; border-radius: 999px; font-weight:600; color: var(--muted); border:1px solid rgba(255,255,255,0.08); }
+    .title { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.1; margin: 10px 0 16px; letter-spacing: -0.02em; }
+    .gradient { background: linear-gradient(90deg, var(--brand), var(--brand-2)); -webkit-background-clip:text; background-clip:text; color: transparent; }
+    .subtitle { color: var(--muted); font-size: clamp(1rem,2.2vw,1.15rem); }
+    .cta { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+    .btn { padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); background: var(--surface); color: var(--text); text-decoration: none; font-weight: 600; box-shadow: var(--shadow); }
+    .btn.primary { background: linear-gradient(135deg, var(--brand), var(--brand-2)); border: none; }
+    .btn:hover { filter: brightness(1.05); transform: translateY(-1px); transition: .2s ease; }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .info-row{ display:grid; grid-template-columns: 150px 1fr; gap:12px; padding:10px 0; border-bottom:1px dashed rgba(255,255,255,0.1); }
+    .info-row:last-child{ border-bottom:0; }
+    .label{ color: var(--muted); font-weight:600; }
+
+    /* Sections */
+    section { padding: 64px 0; position: relative; }
+    .section-title{ font-size: clamp(1.4rem,3vw,2rem); margin: 0 0 14px; }
+    .section-desc{ color: var(--muted); margin: 0 0 28px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .grid {
+      display: grid; gap: 18px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .col-6 { grid-column: span 6; }
+    .col-4 { grid-column: span 4; }
+    .col-12 { grid-column: span 12; }
+
+    /* About */
+    .about p { margin: 0; }
+
+    /* Skills */
+    .skills { display:flex; gap:10px; flex-wrap: wrap; }
+    .chip{ padding: 10px 14px; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0.06)); border:1px solid rgba(255,255,255,0.12); font-weight:600; color: var(--text); box-shadow: var(--shadow); transform: translateY(0); transition: transform .2s ease, box-shadow .2s ease; }
+    .chip:hover{ transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.25);}   
+
+    /* Experience & Education */
+    .timeline { position: relative; padding-left: 22px; }
+    .timeline::before { content:""; position:absolute; left: 8px; top: 4px; bottom: 4px; width:2px; background: linear-gradient(var(--brand), var(--brand-2)); opacity:.6; }
+    .t-item { position: relative; margin-bottom: 18px; }
+    .t-item::before{ content:""; position:absolute; left:-2px; top:6px; width:10px; height:10px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 4px rgba(110,231,255,.18); }
+    .t-title{ margin:0 0 8px; font-weight:800; }
+    .t-meta{ color: var(--muted); font-size:.95rem; margin-bottom: 10px; }
+
+    /* Projects */
+    .project { display:flex; gap:16px; align-items:center; justify-content: space-between; flex-wrap: wrap; }
+    .project a.btn { white-space: nowrap; }
+
+    /* Contact */
+    .contact-card{ display:grid; grid-template-columns: 1.2fr .8fr; gap:20px; }
+    .phone-row{ display:flex; align-items:center; gap:10px; }
+    .phone{ font-weight: 800; font-size: 1.15rem; }
+    .copy { border:none; background: var(--surface-2); color: var(--text); padding: 9px 12px; border-radius: 10px; cursor: pointer; }
+    form input, form textarea{
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+    }
+    form label{ display:block; font-weight:600; margin: 8px 0 8px; color: var(--muted); }
+
+    /* Footer */
+    footer{ padding: 40px 0; color: var(--muted); text-align: center; }
+
+    /* Reveal on scroll */
+    .reveal{ opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in-view{ opacity:1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .contact-card{ grid-template-columns: 1fr; }
+      nav a{ margin-left: 16px; }
+      .col-6 { grid-column: span 12; }
+      .col-4 { grid-column: span 6; }
+    }
+    @media (max-width: 600px){
+      .col-4 { grid-column: span 12; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="Go to top">
+        <div class="logo" aria-hidden="true"></div>
+        <!-- <span>ID • Portfolio</span> -->
+      </a>
+      <nav aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" class="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge reveal">Front‑End Developer</div>
+          <h1 class="title reveal">
+            Hi, I’m <span class="gradient">Igbineweka Daniel Omozuhiomwen</span>
+          </h1>
+          <p class="subtitle reveal" style="max-width: 58ch;">
+            Passionate Front‑End Developer with hands‑on experience in building modern, responsive, and user‑friendly websites. I turn creative designs into functional interfaces with a focus on accessibility, performance, and clean code.
+          </p>
+          <div class="cta reveal">
+            <a class="btn primary" href="#projects">View Projects</a>
+            <a class="btn" href="tel:08071190590" aria-label="Call phone number 08071190590">Call Me</a>
+          </div>
+        </div>
+        <aside class="hero-card reveal" aria-label="Quick info">
+          <div class="info-row">
+            <div class="label">Name</div>
+            <div>Igbineweka Daniel Omozuhiomwen</div>
+          </div>
+          <div class="info-row">
+            <div class="label">Title</div>
+            <div>Front‑End Developer</div>
+          </div>
+          <div class="info-row">
+            <div class="label">Phone</div>
+            <div><a class="phone" href="tel:08071190590">08071190590</a></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="reveal">
+      <div class="container grid">
+        <div class="col-7 col-12">
+          <h2 class="section-title">About</h2>
+          <p class="section-desc about card">
+            Passionate Front‑End Developer with hands‑on experience in building modern, responsive, and user‑friendly websites. I specialize in turning creative designs into functional interfaces while ensuring accessibility, performance, and clean code practices.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="reveal">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <p class="section-desc">Core technologies and strengths I bring to projects.</p>
+        <div class="skills">
+          <span class="chip">HTML5</span>
+          <span class="chip">CSS3</span>
+          <span class="chip">Responsive Web Design</span>
+          <span class="chip">Version Control (Git & GitHub)</span>
+          <span class="chip">UI/UX Implementation</span>
+          <span class="chip">Cross‑Browser Compatibility</span>
+          <span class="chip">Basic SEO Optimization</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="reveal">
+      <div class="container">
+        <h2 class="section-title">Experience</h2>
+        <div class="card timeline">
+          <article class="t-item">
+            <h3 class="t-title">Front‑End Developer <span style="font-weight:600;color:var(--muted)">(2019 – Present)</span></h3>
+            <div class="t-meta">Built modern, responsive UI components, optimized performance, ensured cross‑browser compatibility.</div>
+            <div class="project">
+              <div>
+                <strong>Project:</strong> <a href="https://primeswop.com" target="_blank" rel="noopener">Primeswop.com</a>
+                <div class="t-meta">Role: Front‑End • Responsibilities: Responsive UI, performance optimization, compatibility</div>
+              </div>
+              <a class="btn" href="https://primeswop.com" target="_blank" rel="noopener">Visit Site</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="reveal">
+      <div class="container">
+        <h2 class="section-title">Education</h2>
+        <div class="card timeline">
+          <article class="t-item">
+            <h3 class="t-title">Bachelor of Engineering – Chemical Engineering</h3>
+            <div class="t-meta">In Progress</div>
+            <p>Developing strong analytical and problem‑solving skills, complementing front‑end engineering with a structured, systems‑oriented mindset.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="reveal">
+      <div class="container">
+        <h2 class="section-title">Featured Project</h2>
+        <p class="section-desc">A highlight of recent work.</p>
+        <div class="card">
+          <div class="project">
+            <div>
+              <h3 style="margin:0 0 6px">Primeswop.com</h3>
+              <p style="margin:0;color:var(--muted)">A modern web platform with responsive UI components and optimized performance.</p>
+            </div>
+            <div style="display:flex; gap:10px;">
+              <a class="btn" href="https://primeswop.com" target="_blank" rel="noopener">Open</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="reveal">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <div class="card contact-card">
+          <div>
+            <p class="section-desc">I’m available for collaborations and opportunities. Reach out!</p>
+            <div class="phone-row" style="margin-top:6px">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.89.31 1.76.57 2.6a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.48-1.14a2 2 0 0 1 2.11-.45c.84.26 1.71.45 2.6.57A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="1.6"/></svg>
+              <span class="phone" id="phoneText">08071190590</span>
+              <button class="copy" id="copyBtn" aria-label="Copy phone number">Copy</button>
+            </div>
+          </div>
+          <form onsubmit="event.preventDefault(); this.reset(); alert('Thanks! I\'ll get back to you soon.');" aria-label="Contact form">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" name="name" placeholder="Your full name" required />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+            <div>
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell me about your project…" required></textarea>
+            </div>
+            <div style="margin-top:12px; display:flex; gap:10px;">
+              <button class="btn primary" type="submit">Send Message</button>
+              <button class="btn" type="button" onclick="window.print()">Download as PDF</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Igbineweka Daniel Omozuhiomwen • Built with HTML, CSS & JS</div>
+  </footer>
+
+  <script>
+    // Theme toggle with persistence
+    (function(){
+      const saved = localStorage.getItem('theme');
+      if(saved) document.documentElement.setAttribute('data-theme', saved);
+      const btn = document.getElementById('themeToggle');
+      btn?.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+      });
+    })();
+
+    // Intersection Observer reveal
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in-view');
+          io.unobserve(e.target);
+        }
+      }
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Copy phone number
+    const copyBtn = document.getElementById('copyBtn');
+    const phoneText = document.getElementById('phoneText');
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(phoneText.textContent.trim());
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => copyBtn.textContent = 'Copy', 1200);
+      } catch (_) {
+        alert('Copy failed. Please copy manually.');
+      }
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
